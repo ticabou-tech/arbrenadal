@@ -1,0 +1,55 @@
+{
+  "name": "espejo-navideno",
+  "version": "1.0.0",
+  "description": "Espejo Mágico Navideño",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux deb AppImage --publish never"
+  },
+  "author": "Espejo Navideño",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "productName": "Espejo Navideno",
+  "build": {
+    "appId": "com.espejo.navideno",
+    "productName": "Espejo Navideno",
+    "files": [
+      "main.js",
+      "app/**/*",
+      "build/icon.png"
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Graphics",
+      "icon": "build/icon.png",
+      "executableName": "espejo-navideno",
+      "maintainer": "Espejo Navideño",
+      "synopsis": "Espejo Mágico Navideño"
+    },
+    "publish": null,
+    "artifactName": "espejo-navideno-${version}-${arch}.${ext}",
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ],
+      "afterInstall": "build/after-install.sh",
+      "afterRemove": "build/after-remove.sh"
+    }
+  },
+  "homepage": "https://github.com/ticabou-tech/arbrenadal"
+}
