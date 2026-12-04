@@ -1,11 +1,11 @@
 {
   "name": "espejo-navideno",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Espejo Mágico Navideño",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --linux deb AppImage --publish never",
+    "dist": "electron-builder --linux deb --publish never",
     "portable": "bash build/portable.sh"
   },
   "author": "Espejo Navideño",
@@ -25,8 +25,7 @@
     ],
     "linux": {
       "target": [
-        "deb",
-        "AppImage"
+        "deb"
       ],
       "category": "Graphics",
       "icon": "build/icon.png",

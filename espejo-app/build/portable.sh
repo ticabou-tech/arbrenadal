@@ -2,7 +2,7 @@
 # Crea dist/EspejoNavideno-portable.tar.gz: carpeta que se ejecuta sin instalar nada.
 set -e
 cd "$(dirname "$0")/.."
-[ -d dist/linux-unpacked ] || npx electron-builder --linux dir --publish never
+npx electron-builder --linux dir --publish never
 OUT=dist/EspejoNavideno
 rm -rf "$OUT" && mkdir -p "$OUT"
 cp -a dist/linux-unpacked "$OUT/datos"

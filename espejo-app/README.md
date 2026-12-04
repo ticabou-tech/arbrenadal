@@ -16,7 +16,7 @@ Se genera con `npm run portable`.
 ## Instalar (Ubuntu)
 
 ```bash
-sudo apt install ./espejo-navideno-1.0.0-amd64.deb
+sudo apt install ./espejo-navideno-1.1.0-amd64.deb
 ```
 
 Después búscala como **Espejo Navideno** en el menú de aplicaciones, o ejecútala desde una terminal:
@@ -46,7 +46,7 @@ Requiere Node.js 18 o superior.
 ```bash
 npm install
 npm start       # abrir la app sin empaquetar
-npm run dist      # crea dist/*.deb y dist/*.AppImage
+npm run dist      # crea dist/*.deb
 npm run portable  # crea dist/EspejoNavideno-portable.tar.gz
 ```
 
@@ -54,3 +54,11 @@ npm run portable  # crea dist/EspejoNavideno-portable.tar.gz
 - `app/lib/`: three.js r128 y MediaPipe tasks-vision 0.10.14.
 - `app/models/`: modelo `pose_landmarker_lite`.
 - `main.js`: ventana, permiso de cámara automático y servidor interno `espejo://`.
+
+## Rendimiento (versión 1.1)
+
+- El detector de pose funciona en un hilo aparte (Web Worker), así que ya no frena la animación.
+- El escenario 3D estático (árbol, regalos, tió y sombras) solo se vuelve a pintar al mover la cámara.
+  Cada frame solo se pintan las luces que parpadean y la estrella.
+- Gorros, barbas, cuernos, coronas, bolas de pelo, cascabeles y botones se dibujan una sola vez y luego solo se colocan.
+- Todo se compone en un único lienzo, y las sombras y difuminados se calculan a baja resolución.

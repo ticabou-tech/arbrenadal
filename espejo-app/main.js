@@ -27,10 +27,14 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-  protocol.handle('espejo', req => {
+  protocol.handle('espejo', async req => {
     const p = path.normalize(path.join(ROOT, decodeURIComponent(new URL(req.url).pathname)));
     if (!p.startsWith(ROOT)) return new Response('No encontrado', { status: 404 });
-    return net.fetch(pathToFileURL(p).toString());
+    const types = { '.js': 'text/javascript', '.cjs': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.html': 'text/html; charset=utf-8', '.task': 'application/octet-stream' };
+    const r = await net.fetch(pathToFileURL(p).toString());
+    const t = types[path.extname(p).toLowerCase()];
+    if (!t || !r.ok) return r;
+    return new Response(r.body, { status: 200, headers: { 'content-type': t } });
   });
   // Permitir la cámara sin preguntar
   session.defaultSession.setPermissionRequestHandler((_wc, perm, cb) => cb(perm === 'media' || perm === 'fullscreen'));
