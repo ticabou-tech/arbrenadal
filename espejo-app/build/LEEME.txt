@@ -1,0 +1,17 @@
+ESPEJO MÁGICO NAVIDEÑO — versión portable para Ubuntu
+=====================================================
+
+No hay que instalar nada y funciona sin internet.
+
+1. Haz doble clic en «Espejo-Navideno».
+   (Si no se abre, clic derecho sobre él → Propiedades → activa
+   «Ejecutable como programa» y vuelve a probar.)
+
+2. La cámara se activa sola. Un clic pone o quita la pantalla
+   completa; Esc la quita.
+
+Desde una terminal también se puede abrir, y a pantalla completa:
+
+   ./Espejo-Navideno --fullscreen
+
+No borres ni separes la carpeta «datos»: ahí está la app.

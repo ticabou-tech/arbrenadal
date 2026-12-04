@@ -5,7 +5,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --linux deb AppImage --publish never"
+    "dist": "electron-builder --linux deb AppImage --publish never",
+    "portable": "bash build/portable.sh"
   },
   "author": "Espejo Navideño",
   "license": "UNLICENSED",

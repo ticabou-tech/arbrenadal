@@ -3,6 +3,16 @@
 App de escritorio (Electron) del espejo navideño. Funciona **sin internet**:
 three.js, el detector de pose de MediaPipe y su modelo van dentro de la app.
 
+## Versión portable (sin instalar nada)
+
+1. Descomprime `EspejoNavideno-portable.tar.gz` (clic derecho → Extraer aquí).
+2. Dentro de la carpeta `EspejoNavideno`, haz doble clic en **Espejo-Navideno**.
+
+Si no se abre: clic derecho → Propiedades → activa «Ejecutable como programa».
+El lanzador arranca la app con `--no-sandbox`, porque Ubuntu 23.10 y posteriores
+bloquean el sandbox de Chromium en las apps que no están instaladas como root.
+Se genera con `npm run portable`.
+
 ## Instalar (Ubuntu)
 
 ```bash
@@ -36,7 +46,8 @@ Requiere Node.js 18 o superior.
 ```bash
 npm install
 npm start       # abrir la app sin empaquetar
-npm run dist    # crea dist/*.deb y dist/*.AppImage
+npm run dist      # crea dist/*.deb y dist/*.AppImage
+npm run portable  # crea dist/EspejoNavideno-portable.tar.gz
 ```
 
 - `app/index.html`: el espejo (la versión optimizada, con las rutas apuntando a archivos locales).
